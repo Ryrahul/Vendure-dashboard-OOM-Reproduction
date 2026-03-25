@@ -33,12 +33,11 @@ npm install
 # 2. Run vite dev — this will OOM / hang
 npx vite
 
-# 3. Or run the dashboard build — this will also OOM
-npx vite build
-
-# 4. Or with a reduced memory limit to make OOM more obvious:
-npm run build:dashboard:debug
+# 3. Or run the full build — this will also OOM
+npm run build
 ```
+
+The `build.sh` script already sets `NODE_OPTIONS="--max-old-space-size=4096"` (4 GB), and it still OOMs.
 
 ### Expected Behavior
 
@@ -46,7 +45,7 @@ The dashboard build should succeed without loading server-only plugin dependenci
 
 ### Actual Behavior
 
-The build process runs out of memory during the config-loader phase:
+The build process runs out of memory during the config-loader phase, even with 4 GB allocated:
 
 ```
 FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
@@ -95,9 +94,8 @@ src/
         ├── api/
         ├── controllers/
         └── services/
-            ├── embedding.service.ts      # imports: openai
-            ├── ai-chat.service.ts        # imports: ai, @ai-sdk/openai, @ai-sdk/azure, zod
-            ├── admin-ai-chat.service.ts  # imports: ai, @ai-sdk/openai, @ai-sdk/azure, zod
+            ├── embeddings/               # imports: openai
+            ├── chat/                     # imports: ai, @ai-sdk/openai, @ai-sdk/azure, zod
             ├── tools/
             └── admin-tools/
 vite.config.mts

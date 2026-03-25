@@ -10,8 +10,7 @@
     "build": "./build.sh",
     "start:server": "node ./dist/index.js",
     "start:worker": "node ./dist/index-worker.js",
-    "start": "concurrently yarn:start:*",
-    "build:dashboard:debug": "NODE_OPTIONS='--max-old-space-size=512' npx vite build"
+    "start": "concurrently yarn:start:*"
   },
   "dependencies": {
     "@ai-sdk/azure": "^3.0.49",
