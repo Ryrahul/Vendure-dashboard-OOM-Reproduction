@@ -1,6 +1,6 @@
 # Vendure Dashboard OOM Reproduction
 
-Minimal reproduction for: **Vite dashboard build runs out of memory (OOM) when `vendure-config.ts` imports a plugin that has heavy dependencies** (e.g., `openai`, `ai`, `@ai-sdk/openai`, `@ai-sdk/azure`, `zod`).
+Minimal reproduction for: **Vite dashboard build runs out of memory (OOM) when `vendure-config.ts` imports a plugin that has heavy dependencies** (e.g., `openai`, `ai`, `@ai-sdk/openai`, `@ai-sdk/azure`, `zod`). or maybe due to 43 TypeScript files (entities, services, controllers, AI tool definitions)
 
 ## The Problem
 
